@@ -12,6 +12,12 @@ import { ScenarioControls } from './components/ScenarioControls'
 import { USCountyMap } from './components/USCountyMap'
 import { CountyDrawer } from './components/CountyDrawer'
 import { MethodologyModal } from './components/MethodologyModal'
+import { PaperView } from './components/PaperView'
+
+function readInitialView(): 'atlas' | 'paper' {
+  if (typeof window === 'undefined') return 'atlas'
+  return window.location.hash === '#paper' ? 'paper' : 'atlas'
+}
 
 export default function App() {
   const [data, setData] = useState<AtlasDataset | null>(null)
@@ -26,6 +32,26 @@ export default function App() {
   const [selectedFips, setSelectedFips] = useState<string | null>(null)
   const [methodologyOpen, setMethodologyOpen] = useState(false)
   const [mobileControlsOpen, setMobileControlsOpen] = useState(false)
+  const [activeView, setActiveView] = useState<'atlas' | 'paper'>(readInitialView)
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveView(window.location.hash === '#paper' ? 'paper' : 'atlas')
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const handleViewChange = (next: 'atlas' | 'paper') => {
+    setActiveView(next)
+    if (typeof window !== 'undefined') {
+      if (next === 'paper') {
+        window.history.replaceState(null, '', '#paper')
+      } else if (window.location.hash === '#paper') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      }
+    }
+  }
 
   useEffect(() => {
     let active = true
@@ -125,7 +151,7 @@ export default function App() {
   const selectedResult = selectedFips ? results[selectedFips] : null
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div className="app-shell h-screen w-screen overflow-hidden flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <HeaderKpiBar
         counties={data.counties}
         fipsList={data.fipsList}
@@ -133,69 +159,86 @@ export default function App() {
         baselineMedian={baselineMedian}
         benchmarks={data.coefficients.benchmarks}
         activeRadius={scenario.radius}
-        onSelectCounty={(fips) => setSelectedFips(fips)}
+        activeView={activeView}
+        onChangeView={handleViewChange}
+        onSelectCounty={(fips) => {
+          setSelectedFips(fips)
+          if (activeView !== 'atlas') handleViewChange('atlas')
+        }}
         onOpenMethodology={() => setMethodologyOpen(true)}
       />
 
-      {/* Mobile Scenario Drawer Toggle */}
-      <div className="lg:hidden px-4 py-2 bg-[var(--bg-panel)] border-b border-[var(--border-hairline)] flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => setMobileControlsOpen((v) => !v)}
-          className="text-xs font-medium text-[var(--ink-primary)] px-2.5 py-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]"
-        >
-          {mobileControlsOpen ? 'Hide Parameters' : 'Scenario Parameters'}
-        </button>
-        <span className="text-[11px] text-[var(--ink-tertiary)] font-mono">
-          {scenario.radius} mi · {scenario.dmtScenario.replace('_', ' ')}
-        </span>
-      </div>
-
-      {/* Main Workspace */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden relative">
-        {/* Left Scenario Rail */}
-        <div
-          className={`${
-            mobileControlsOpen ? 'block' : 'hidden'
-          } lg:flex shrink-0 max-h-[55vh] lg:max-h-none overflow-y-auto lg:overflow-hidden`}
-        >
-          <ScenarioControls
-            scenario={scenario}
-            coefficients={data.coefficients}
-            onChange={setScenario}
-          />
-        </div>
-
-        {/* Expansive Cartographic Canvas */}
-        <USCountyMap
-          topology={data.topology}
-          counties={data.counties}
-          results={results}
-          centers={data.centers}
-          benchmarks={data.coefficients.benchmarks}
-          activeRadius={scenario.radius}
-          layer={layer}
-          overlays={overlays}
-          selectedFips={selectedFips}
-          onLayerChange={setLayer}
-          onOverlaysChange={setOverlays}
-          onSelectCounty={(fips) => setSelectedFips(fips)}
+      {activeView === 'paper' ? (
+        <PaperView
+          onBackToAtlas={() => handleViewChange('atlas')}
+          onInspectCounty={(fips) => {
+            setSelectedFips(fips)
+            handleViewChange('atlas')
+          }}
         />
+      ) : (
+        <>
+          {/* Mobile Scenario Drawer Toggle */}
+          <div className="lg:hidden px-4 py-2 bg-[var(--bg-panel)] border-b border-[var(--border-hairline)] flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setMobileControlsOpen((v) => !v)}
+              className="text-xs font-medium text-[var(--ink-primary)] px-2.5 py-1 rounded-[4px] border border-[var(--border-strong)] bg-[var(--bg-canvas)]"
+            >
+              {mobileControlsOpen ? 'Hide Parameters' : 'Scenario Parameters'}
+            </button>
+            <span className="text-[11px] text-[var(--ink-tertiary)] font-mono">
+              {scenario.radius} mi · {scenario.dmtScenario.replace('_', ' ')}
+            </span>
+          </div>
 
-        {/* Floating Editorial County Dossier */}
-        {selectedFips && selectedCounty && selectedResult && (
-          <CountyDrawer
-            fips={selectedFips}
-            county={selectedCounty}
-            computed={selectedResult}
-            centers={data.centers}
-            scenario={scenario}
-            coefficients={data.coefficients}
-            methodologyOpen={methodologyOpen}
-            onClose={() => setSelectedFips(null)}
-          />
-        )}
-      </div>
+          {/* Main Workspace */}
+          <div className="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden relative">
+            {/* Left Scenario Rail */}
+            <div
+              className={`${
+                mobileControlsOpen ? 'block' : 'hidden'
+              } lg:flex shrink-0 max-h-[55vh] lg:max-h-none overflow-y-auto lg:overflow-hidden`}
+            >
+              <ScenarioControls
+                scenario={scenario}
+                coefficients={data.coefficients}
+                onChange={setScenario}
+              />
+            </div>
+
+            {/* Expansive Cartographic Canvas */}
+            <USCountyMap
+              topology={data.topology}
+              counties={data.counties}
+              results={results}
+              centers={data.centers}
+              benchmarks={data.coefficients.benchmarks}
+              activeRadius={scenario.radius}
+              layer={layer}
+              overlays={overlays}
+              selectedFips={selectedFips}
+              onLayerChange={setLayer}
+              onOverlaysChange={setOverlays}
+              onSelectCounty={(fips) => setSelectedFips(fips)}
+            />
+
+            {/* Floating Editorial County Dossier */}
+            {selectedFips && selectedCounty && selectedResult && (
+              <CountyDrawer
+                fips={selectedFips}
+                county={selectedCounty}
+                computed={selectedResult}
+                centers={data.centers}
+                scenario={scenario}
+                coefficients={data.coefficients}
+                methodologyOpen={methodologyOpen}
+                onClose={() => setSelectedFips(null)}
+              />
+            )}
+          </div>
+        </>
+      )}
 
       {/* Editorial Methodology & Data Provenance Sheet */}
       {methodologyOpen && (

@@ -20,6 +20,8 @@ interface HeaderKpiBarProps {
   baselineMedian: number
   benchmarks: ScenarioCoefficients['benchmarks']
   activeRadius: TravelRadius
+  activeView: 'atlas' | 'paper'
+  onChangeView: (view: 'atlas' | 'paper') => void
   onSelectCounty: (fips: string) => void
   onOpenMethodology: () => void
 }
@@ -31,6 +33,8 @@ export function HeaderKpiBar({
   baselineMedian,
   benchmarks,
   activeRadius,
+  activeView,
+  onChangeView,
   onSelectCounty,
   onOpenMethodology,
 }: HeaderKpiBarProps) {
@@ -136,21 +140,28 @@ export function HeaderKpiBar({
     statutoryDays > 0 ? (kpis.weightedMedianWait / statutoryDays).toFixed(1) : '—'
 
   return (
-    <header className="relative bg-[var(--bg-panel)] border-b border-[var(--border-hairline)] shrink-0 z-40">
-      <div className="px-4 2xl:px-5 h-auto py-2.5 lg:py-0 lg:h-[58px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 min-[1400px]:gap-4 2xl:gap-5">
+    <header className="print-hidden relative bg-[var(--bg-panel)] border-b border-[var(--border-hairline)] shrink-0 z-40">
+      <div className="px-4 2xl:px-5 h-auto py-2.5 lg:py-0 lg:h-[58px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 min-[1400px]:gap-4 2xl:gap-5">
         {/* Left: Editorial Masthead Title */}
         <div className="min-w-0 shrink">
-          <h1 className="font-editorial text-[18px] min-[1400px]:text-[20px] font-medium tracking-[-0.015em] text-[var(--ink-primary)] leading-none whitespace-nowrap">
-            Memory Care Wait-Time Atlas
-          </h1>
-          <p className="text-[11px] text-[var(--ink-secondary)] leading-none mt-1.5 truncate">
-            Projected wait for an initial specialist evaluation across {fmtNumber(kpis.totalCounties)} U.S. counties
-          </p>
+          <button
+            type="button"
+            onClick={() => onChangeView('atlas')}
+            className="text-left group cursor-pointer block max-w-full"
+            title="Return to Interactive Atlas"
+          >
+            <h1 className="font-editorial text-[18px] min-[1400px]:text-[20px] font-medium tracking-[-0.015em] text-[var(--ink-primary)] group-hover:text-[var(--accent-terracotta)] transition-colors leading-none whitespace-nowrap">
+              Memory Care Wait-Time Atlas
+            </h1>
+            <p className="text-[11px] text-[var(--ink-secondary)] leading-none mt-1.5 truncate">
+              Projected wait for an initial specialist evaluation across {fmtNumber(kpis.totalCounties)} U.S. counties
+            </p>
+          </button>
         </div>
 
         {/* Center: Inline Typographic Metrics separated by 1px vertical hairlines */}
         <div className="hidden lg:flex items-center shrink-0">
-          <div className="h-7 w-px bg-[var(--border-hairline)] mr-3 min-[1400px]:mr-4 2xl:mr-5" />
+          <div className="h-7 w-px bg-[var(--border-hairline)] mr-2.5 min-[1400px]:mr-4 2xl:mr-5" />
 
           {/* Metric 1: U.S. Median */}
           <div className="whitespace-nowrap">
@@ -178,7 +189,7 @@ export function HeaderKpiBar({
             </div>
           </div>
 
-          <div className="h-7 w-px bg-[var(--border-hairline)] mx-3 min-[1400px]:mx-4 2xl:mx-5" />
+          <div className="h-7 w-px bg-[var(--border-hairline)] mx-2.5 min-[1400px]:mx-4 2xl:mx-5" />
 
           {/* Metric 2: Over 6 Months */}
           <div className="whitespace-nowrap">
@@ -195,7 +206,7 @@ export function HeaderKpiBar({
             </div>
           </div>
 
-          <div className="h-7 w-px bg-[var(--border-hairline)] mx-3 min-[1400px]:mx-4 2xl:mx-5" />
+          <div className="h-7 w-px bg-[var(--border-hairline)] mx-2.5 min-[1400px]:mx-4 2xl:mx-5" />
 
           {/* Metric 3: Access Deserts */}
           <div
@@ -219,9 +230,9 @@ export function HeaderKpiBar({
           </div>
         </div>
 
-        {/* Right: Search + Methodology */}
+        {/* Right: Search + Header Menu (Atlas / Paper / Methodology) */}
         <div className="flex items-center gap-1.5 min-[1400px]:gap-2 shrink-0 w-full sm:w-auto justify-end">
-          <div ref={boxRef} className="relative flex-1 sm:flex-initial sm:w-44 min-[1400px]:w-52 2xl:w-56">
+          <div ref={boxRef} className="relative flex-1 sm:flex-initial sm:w-38 min-[1400px]:w-48 2xl:w-56">
             <svg
               viewBox="0 0 16 16"
               fill="none"
@@ -335,13 +346,31 @@ export function HeaderKpiBar({
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenMethodology}
-            className="h-8 px-2.5 rounded-[5px] text-[12px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] transition shrink-0 cursor-pointer"
-          >
-            Methodology
-          </button>
+          <nav aria-label="Header navigation" className="flex items-center gap-1 shrink-0">
+            <a
+              href="#paper"
+              onClick={(e) => {
+                e.preventDefault()
+                onChangeView(activeView === 'paper' ? 'atlas' : 'paper')
+              }}
+              aria-current={activeView === 'paper' ? 'page' : undefined}
+              className={`h-8 px-2.5 inline-flex items-center rounded-[5px] text-[12px] font-medium border transition shrink-0 cursor-pointer ${
+                activeView === 'paper'
+                  ? 'bg-[var(--ink-primary)] text-[var(--ink-on-dark)] border-[var(--ink-primary)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] border-transparent hover:border-[var(--border-hairline)]'
+              }`}
+            >
+              Paper
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenMethodology}
+              className="h-8 px-2.5 rounded-[5px] text-[12px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] border border-transparent hover:border-[var(--border-hairline)] transition shrink-0 cursor-pointer"
+            >
+              Methodology
+            </button>
+          </nav>
         </div>
       </div>
     </header>

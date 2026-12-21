@@ -76,3 +76,23 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #B5ADA0;
 }
+
+/* Clean print / PDF output for the Working Paper monograph */
+@media print {
+  .print-hidden {
+    display: none !important;
+  }
+  .app-shell,
+  .paper-scroll-root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+  }
+  .paper-sheet {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+  }
+}
