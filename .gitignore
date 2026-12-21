@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+*.swp
+
+# Secrets & Env
+.env
+.env.*
+
+# Python ETL caches, venv, and large raw/intermediate files
+etl/.venv/
+etl/raw/
+etl/processed/
+__pycache__/
+*.pyc
+
+# Frontend dependencies & local build output
+web/node_modules/
+web/dist/
+.vercel/

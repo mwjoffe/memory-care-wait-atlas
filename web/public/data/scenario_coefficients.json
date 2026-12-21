@@ -1,0 +1,108 @@
+{
+  "queuing": {
+    "w_min": 21.0,
+    "alpha": 94.6802,
+    "kappa": 1.4952,
+    "rho_sat": 1.65,
+    "lam": 0.4,
+    "eta": 1.0,
+    "delta_cross_days": 11.0,
+    "max_wait_days": 1500
+  },
+  "tiers": {
+    "memory_only": {
+      "rho_index": 0,
+      "tau": 0.45,
+      "label": "Dedicated Memory Center / Behavioral Neurology",
+      "anchor_note": "Anchored to Knox et al. (2026) specialized memory center mean (~148 days / 21.1 wks)."
+    },
+    "memory_plus_neuro": {
+      "rho_index": 1,
+      "tau": 1.0,
+      "label": "Memory-Active Neurology + Geriatrics (Default)",
+      "anchor_note": "Anchored to Knox et al. (2026) national memory clinic mean (~125 days / 17.9 wks)."
+    },
+    "all_dementia_capable": {
+      "rho_index": 2,
+      "tau": 0.5317,
+      "w_min_override": 10.0,
+      "label": "Any General Neurologist (Claims Baseline)",
+      "anchor_note": "Anchored to Lin et al. (2025) Medicare FFS 34d median & Laffargue et al. (2026) commercial 49.7d mean / 25.0d median (right-skewed)."
+    }
+  },
+  "payers": {
+    "medicare_ffs": {
+      "demand_mult": 1.0,
+      "supply_mult": 1.0,
+      "wait_mult": 1.0,
+      "label": "Traditional Medicare FFS",
+      "note": "Broadest specialist acceptance; baseline reference pathway."
+    },
+    "medicare_ma": {
+      "demand_mult": 1.0,
+      "supply_mult": 0.87,
+      "wait_mult": 1.05,
+      "label": "Medicare Advantage (+Network Friction)",
+      "note": "Models narrower specialist networks (~13% effective supply friction) & prior-authorization scheduling drag."
+    },
+    "commercial": {
+      "demand_mult": 1.0,
+      "supply_mult": 0.95,
+      "wait_mult": 1.3212,
+      "label": "Commercial Insurance",
+      "note": "Calibrated to Laffargue et al. (2026): 49.7d mean vs 25.0d median (right-skewed commercial distribution)."
+    },
+    "veteran": {
+      "demand_mult": 0.92,
+      "supply_mult": 1.05,
+      "wait_mult": 0.85,
+      "label": "Veteran (VHA / GRECC Context)",
+      "note": "Contextual VHA/Community Care overlay (MISSION Act 28d community-care trigger; not 1:1 Medicare proxy)."
+    }
+  },
+  "dmt_scenarios": {
+    "baseline": {
+      "demand_mult": 1.0,
+      "cap_days": 540,
+      "label": "Current Baseline (2026)",
+      "note": "Current 2025-2026 referral volume without mass DMT screening surge."
+    },
+    "dmt_surge": {
+      "demand_mult": 3.0,
+      "cap_days": 1500,
+      "label": "DMT Surge \u2014 Unscreened Brief Screen (Mattke/USC)",
+      "note": "Mattke & Hanson (2022) / RAND upper-bound scenario: unscreened primary-care cognitive triage floods specialist queues (up to ~50 mos in saturated hubs)."
+    },
+    "bbbm_triage": {
+      "demand_mult": 1.35,
+      "cap_days": 650,
+      "label": "DMT Surge + Blood-Based Biomarker (BBBM) Triage",
+      "note": "Mattke & Hanson (2022): primary-care blood biomarker triage cuts DMT specialist backlog by ~65-75% vs unscreened surge."
+    }
+  },
+  "mitigations": {
+    "guide_navigation": {
+      "demand_mult": 0.85,
+      "supply_mult": 1.18,
+      "label": "CMS GUIDE Navigation & APC Triage",
+      "note": "Interdisciplinary GUIDE teams & NP/PA intake triage deflect ~15% routine referrals and expand effective intake throughput by ~18%."
+    },
+    "tele_neurology": {
+      "rural_rho_blend": 0.65,
+      "out_of_mkt_mult": 0.5,
+      "rural_u_min": 5,
+      "label": "Expanded Tele-Neurology Access",
+      "note": "Blends rural/micropolitan counties (NCHS 5-6) toward 120-mile regional virtual catchments and halves cross-county coordination delay."
+    }
+  },
+  "benchmarks": {
+    "knox_overall_mean": 125,
+    "knox_memory_center_mean": 148,
+    "knox_community_neuro_mean": 109,
+    "lin_medicare_neuro_median": 34,
+    "lin_out_of_hrr_penalty": 11,
+    "laffargue_commercial_mean": 49.7,
+    "laffargue_commercial_median": 25.0,
+    "statutory_timely_access_days": 21
+  }
+}

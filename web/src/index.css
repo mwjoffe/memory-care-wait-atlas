@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Editorial Cartography — Archival Paper & Engraved Ink */
+    --bg-canvas: #F5F2EB;
+    --bg-panel: #FCFBF8;
+    --bg-subtle: #ECE7DC;
+    --bg-hover: #E5DFD2;
+
+    --border-hairline: #E4DFD3;
+    --border-strong: #CFC8B8;
+    --border-ink: #161514;
+
+    --ink-primary: #161514;
+    --ink-secondary: #5C5852;
+    --ink-tertiary: #8C867C;
+    --ink-on-dark: #FCFBF8;
+
+    --accent-terracotta: #B04E35;
+    --accent-oxblood: #6E221D;
+    --accent-ochre: #9A6B2F;
+    --accent-sage: #3F5E48;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #E4BE82;
+    color: #161514;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained archival scrollbars for dossier and modal */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D3CCC0;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B5ADA0;
+}

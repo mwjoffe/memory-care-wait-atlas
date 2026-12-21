@@ -1,0 +1,175 @@
+{
+  "generated_at": "2026-12-21T00:14:50.231688+00:00",
+  "model_version": "1.0.0-3sfca-kingman-mc1000",
+  "county_count": 3144,
+  "topojson_join_rate_pct": 100.0,
+  "total_gzip_bytes": 585410,
+  "calibration_summary": {
+    "knox_weighted_mean": 122.8,
+    "adrc_hub_mean": 150.1,
+    "community_neuro_mean": 117.9,
+    "lin_general_neuro_median": 34.2,
+    "commercial_neuro_mean": 49.7,
+    "commercial_neuro_median": 45.2,
+    "amn_metro_dispersion": 2.4,
+    "pct_demand_ge_180d": 9.2,
+    "desert_county_count": 297,
+    "desert_pop65": 588503,
+    "grade_counts": {
+      "A": 383,
+      "B": 1983,
+      "C": 481,
+      "D": 297
+    }
+  },
+  "sources": [
+    {
+      "name": "CMS Medicare Physician & Other Practitioners \u2014 By Provider",
+      "vintage": "CY 2024",
+      "url": "https://data.cms.gov/data-api/v1/dataset/8889d81e-2ee7-448f-8713-f071038289b5/data",
+      "record_count": 30820
+    },
+    {
+      "name": "CMS Medicare By Provider & Service (99483/96132/J0174/J0175/PET)",
+      "vintage": "CY 2024",
+      "url": "https://data.cms.gov/data-api/v1/dataset/92396110-2aed-4d63-a6a2-5d6207d46a29/data",
+      "record_count": 6378
+    },
+    {
+      "name": "NPPES Registry \u2014 Behavioral Neurology (2084B0040X)",
+      "vintage": "Live Dec 2026",
+      "url": "https://npiregistry.cms.hhs.gov/api/",
+      "record_count": 477
+    },
+    {
+      "name": "CMS Provider of Services (QIES Hospitals: MRI/PET/GeriPsych)",
+      "vintage": "Q3 2026",
+      "url": "https://data.cms.gov/data-api/v1/dataset/8ba0f9b4-9493-4aa0-9f82-44ea9468d1b5/data",
+      "record_count": 13181
+    },
+    {
+      "name": "CMS GUIDE Model Participants",
+      "vintage": "Oct 2026",
+      "url": "https://www.cms.gov/files/document/guide-participant-list.xlsx",
+      "record_count": 525
+    },
+    {
+      "name": "HRSA Mental Health HPSA Designations",
+      "vintage": "Dec 2026",
+      "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+      "record_count": 2984
+    },
+    {
+      "name": "HRSA Primary Care HPSA Designations",
+      "vintage": "Dec 2026",
+      "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+      "record_count": 2861
+    },
+    {
+      "name": "nia_adrcs",
+      "vintage": "2024-2026",
+      "url": "",
+      "record_count": 0
+    },
+    {
+      "name": "va_greccs",
+      "vintage": "2024-2026",
+      "url": "",
+      "record_count": 0
+    },
+    {
+      "name": "US Census 2024 County Population Estimates (Age/Sex)",
+      "vintage": "2024",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/asrh/cc-est2024-agesex-all.csv",
+      "record_count": 8723627
+    },
+    {
+      "name": "US Census 2024 County Population Estimates (Race/Ethnicity)",
+      "vintage": "2024",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/asrh/cc-est2024-alldata.csv",
+      "record_count": 89360492
+    },
+    {
+      "name": "CMS Medicare Geographic Variation PUF",
+      "vintage": "2024",
+      "url": "https://data.cms.gov/data-api/v1/dataset/6219697b-8f6c-4164-bed4-cd9317c58ebc/data",
+      "record_count": 3197
+    },
+    {
+      "name": "CDC PLACES County Data (BRFSS)",
+      "vintage": "2025 (2023 BRFSS)",
+      "url": "https://data.cdc.gov/resource/swc5-untb.json",
+      "record_count": 10516
+    },
+    {
+      "name": "NCHS Urban-Rural Classification Scheme",
+      "vintage": "2023",
+      "url": "https://ftp.cdc.gov/pub/health_statistics/nchs/datasets/OAE/urbanrural/NCHSUR2023_3156.csv",
+      "record_count": 160645
+    },
+    {
+      "name": "USDA Rural-Urban Continuum Codes",
+      "vintage": "2023",
+      "url": "https://www.ers.usda.gov/media/5768/2023-rural-urban-continuum-codes.csv",
+      "record_count": 629322
+    },
+    {
+      "name": "USDA RUCA Census Tracts (CT FIPS Crosswalk)",
+      "vintage": "2020",
+      "url": "https://www.ers.usda.gov/media/5443/2020-rural-urban-commuting-area-codes-census-tracts.csv",
+      "record_count": 25031067
+    },
+    {
+      "name": "USDA RUCA ZIP Codes",
+      "vintage": "2020",
+      "url": "https://www.ers.usda.gov/media/5444/2020-rural-urban-commuting-area-codes-zip-codes.csv",
+      "record_count": 1775609
+    },
+    {
+      "name": "US Census ZCTA-to-County Crosswalk",
+      "vintage": "2020",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+      "record_count": 6821287
+    },
+    {
+      "name": "US Census County Centers of Population",
+      "vintage": "2020",
+      "url": "https://www2.census.gov/geo/docs/reference/cenpop2020/county/CenPop2020_Mean_CO.txt",
+      "record_count": 171276
+    },
+    {
+      "name": "US Census Cartographic Boundary Counties (5m)",
+      "vintage": "2024",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_5m.zip",
+      "record_count": 2982952
+    },
+    {
+      "name": "US Census Places Gazetteer",
+      "vintage": "2024",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip",
+      "record_count": 1221402
+    }
+  ],
+  "files": {
+    "us_counties_2024.topojson": {
+      "bytes": 820702,
+      "gzip_bytes": 192084,
+      "sha256": "e9466e3440a30f33366ad416b73afda7de2208e17c21503c2d203eb4c3e185e0"
+    },
+    "county_metrics.json": {
+      "bytes": 2460020,
+      "gzip_bytes": 374897,
+      "sha256": "f7b3496ed94c8e638aeb8cf2966095b0558f7974d2b211f7c08f280ee565aac2"
+    },
+    "memory_centers.json": {
+      "bytes": 105351,
+      "gzip_bytes": 16909,
+      "sha256": "9eba57599a4702e3ac2231224a1b79b892b0263acc7c91ac76fbc0fe9a7e8b10"
+    },
+    "scenario_coefficients.json": {
+      "bytes": 3855,
+      "gzip_bytes": 1520,
+      "sha256": "4bb05fbb1162df95e03876309e0c3810a6d818d933240798e8085aa264ac8365"
+    }
+  }
+}
