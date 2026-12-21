@@ -275,7 +275,7 @@ export function HeaderKpiBar({
                   handlePick(matches[activeIdx].fips)
                 }
               }}
-              placeholder="Find county or FIPS…"
+              placeholder="Find county…"
               className="w-full h-8 pl-8 pr-7 text-[12px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[5px] text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] focus:outline-none focus:bg-[var(--bg-panel)] focus:border-[var(--border-strong)] transition"
               aria-label="Search U.S. counties"
             />
